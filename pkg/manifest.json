@@ -1,8 +1,8 @@
 {
   "id": "io.ultrastream.instant",
   "name": "UltraStream Instant",
-  "version": "4.1.0",
-  "versionCode": 410,
+  "version": "4.1.1",
+  "versionCode": 411,
   "apiVersion": 1,
   "author": "UltraStream (YouTube + JioSaavn)",
   "description": "Zero-settings, instant-start audio and download engine for Revera. Races YouTube and JioSaavn natively with CJK/bracket/pipe-title matching and automatic failover.",
@@ -18,7 +18,7 @@
     "opus",
     "downloads"
   ],
-  "changelog": "4.1.0: Fixed Mandopop/CJK/bracketed YouTube title misses (e.g. 'All about you - 閻奕格 Janice Yan' and '欲落未落 - DIOR 大穎') by preserving bracketed song titles ([...], 《...》, 【...】), normalizing full-width punctuation (｜, （, ）), matching reversed/unspaced bilingual artists, handling bilingual CJK titles and ' l ' separators, and stripping CJK noise suffixes. Scoped the 5-min visitorData failure backoff to the background status hook so transient errors never poison live playback into LOGIN_REQUIRED. Restored multi-client (VISIONOS/IOS/ANDROID_VR) fallback on single-candidate matches and secondary-client retry.",
+  "changelog": "4.1.1: Fixed Release - Topic / Various Artists - Topic multi-artist collab misses (e.g. '音乐就要酱玩' by DIOR 大穎, Layla Sania, 东南亚华人) by matching credited artists from YouTube's detailedMetadataSnippets on Topic Art Tracks only, and stripping 'and N more' from collab owner labels. 4.1.0: Fixed Mandopop/CJK/bracketed YouTube title misses (e.g. 'All about you - 閻奕格 Janice Yan' and '欲落未落 - DIOR 大穎') by preserving bracketed song titles ([...], 《...》, 【...】), normalizing full-width punctuation (｜, （, ）), matching reversed/unspaced bilingual artists, handling bilingual CJK titles and ' l ' separators, and stripping CJK noise suffixes. Scoped the 5-min visitorData failure backoff to the background status hook so transient errors never poison live playback into LOGIN_REQUIRED. Restored multi-client (VISIONOS/IOS/ANDROID_VR) fallback on single-candidate matches and secondary-client retry.",
   "welcome": {
     "message": "UltraStream Instant needs no configuration. It automatically races YouTube and JioSaavn to play the fastest verified official match.",
     "steps": [

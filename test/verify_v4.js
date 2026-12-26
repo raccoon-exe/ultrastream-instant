@@ -5,7 +5,7 @@ const vm = require('vm');
 const path = require('path');
 const assert = require('assert');
 
-const PKG_DIR = '/home/antigravity/ultrastream-instant/pkg';
+const PKG_DIR = path.resolve(__dirname, '..', 'pkg');
 const MANIFEST_PATH = path.join(PKG_DIR, 'manifest.json');
 const MAIN_PATH = path.join(PKG_DIR, 'main.js');
 const ICON_PATH = path.join(PKG_DIR, 'icon.png');
@@ -156,8 +156,8 @@ async function main() {
   // 1. Manifest & static checks
   console.log('1. Manifest, icon, and static syntax checks');
   assert.strictEqual(manifest.id, 'io.ultrastream.instant');
-  assert.strictEqual(manifest.version, '4.1.0');
-  assert.strictEqual(manifest.versionCode, 410);
+  assert.strictEqual(manifest.version, '4.1.1');
+  assert.strictEqual(manifest.versionCode, 411);
   assert.strictEqual(manifest.apiVersion, 1);
   assert.strictEqual(manifest.category, 'tools');
   assert.strictEqual(manifest.settings, undefined, 'v4.0.0 must have NO settings');
@@ -728,7 +728,8 @@ async function main() {
     // Live YouTube Mandopop searches (the exact tracks from user screenshots!)
     for (const tc of [
       { q: 'All about you 閻奕格 Janice Yan official audio', expected: '2fSsh16M2bY', track: { id: 'lm1', uri: 'spotify:track:lm1', title: 'All about you', artist: '閻奕格 Janice Yan', durationMs: 172000 } },
-      { q: '欲落未落 DIOR 大穎 official audio', expected: 'XyNHhf1cklQ', track: { id: 'lm2', uri: 'spotify:track:lm2', title: '欲落未落', artist: 'DIOR 大穎', durationMs: 256000 } }
+      { q: '欲落未落 DIOR 大穎 official audio', expected: 'XyNHhf1cklQ', track: { id: 'lm2', uri: 'spotify:track:lm2', title: '欲落未落', artist: 'DIOR 大穎', durationMs: 256000 } },
+      { q: '音乐就要酱玩 DIOR 大穎 official audio', expected: 'HPyU8xOIyCk', track: { id: 'lm3', uri: 'spotify:track:lm3', title: '音乐就要酱玩', artist: 'DIOR 大穎, Layla Sania, 东南亚华人', durationMs: 266000 } }
     ]) {
       const msr = await liveReq({
         url: 'https://www.youtube.com/youtubei/v1/search?prettyPrint=false',

@@ -750,6 +750,18 @@
         return !!name && LABEL_CHANNEL_RE.test(trim(decodeHtml(name)));
     }
 
+    function topicSnippetMatchesArtist(reqArtists, snippet) {
+        if (!snippet || !reqArtists || !reqArtists.length) return false;
+        var clean = String(snippet).replace(/[\u2026]+|\.{3,}/g, ' ');
+        var parts = clean.split(/\s*[\u00b7\u2022,|\/\u3001]\s*/);
+        var cleaned = [];
+        for (var i = 0; i < parts.length; i++) {
+            var p = trim(parts[i]);
+            if (p) cleaned.push(p);
+        }
+        return cleaned.length > 0 && artistMatches(reqArtists, cleaned);
+    }
+
     function scoreCandidate(track, cand, forDownload) {
         if (!cand || !cand.title) return -1;
         var rawTitle = String(cand.title);
@@ -782,6 +794,9 @@
         var aList = isArray(cand.artists) ? cand.artists.slice() : [];
         if (cand.artist) aList.push(cand.artist);
         var viaChannel = artistMatches(track.artists, aList);
+        if (!viaChannel && cand.isYtWeb && cand.isTopic && cand.snippet) {
+            viaChannel = topicSnippetMatchesArtist(track.artists, cand.snippet);
+        }
         var viaTitleOnly = !viaChannel && cand.isYtWeb && (!!parsed.artistHint || titleCreditsArtist(rawTitle, track.artists));
         if (!viaChannel && !viaTitleOnly) return -1;
 
@@ -964,12 +979,23 @@
                         isVerified = true;
                     }
                 }
+                var snippet = '';
+                var dms = vr.detailedMetadataSnippets;
+                if (isArray(dms) && dms.length && dms[0] && dms[0].snippetText && isArray(dms[0].snippetText.runs)) {
+                    var sr = dms[0].snippetText.runs;
+                    for (var sri = 0; sri < sr.length; sri++) snippet += sr[sri].text || '';
+                } else if (vr.descriptionSnippet && isArray(vr.descriptionSnippet.runs)) {
+                    var dr = vr.descriptionSnippet.runs;
+                    for (var dri = 0; dri < dr.length; dri++) snippet += dr[dri].text || '';
+                }
                 if (title && owner && durSec > 0) {
+                    var cleanOwner = trim(owner.replace(/\s+and\s+\d+\s+more$/i, ''));
                     seen[vr.videoId] = 1;
                     hits.push({
-                        id: vr.videoId, title: title, artist: owner, artists: [owner],
+                        id: vr.videoId, title: title, artist: cleanOwner || owner, artists: [cleanOwner || owner],
                         durationSec: durSec, isYtWeb: true, isVerified: isVerified,
-                        isTopic: /\s*-\s*topic$/i.test(owner)
+                        isTopic: /\s*-\s*topic$/i.test(owner),
+                        snippet: snippet
                     });
                 }
             }
